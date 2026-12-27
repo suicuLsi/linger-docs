@@ -1,12 +1,12 @@
 # Linger MCP configuration and examples
 
-> **Canonical documentation:** [withlinger.com/docs/mcp/](https://withlinger.com/docs/mcp/) ([Markdown](https://withlinger.com/docs/mcp.md))
+> **Canonical documentation:** [withlinger.com/docs/mcp/](https://withlinger.com/docs/mcp/) ([Markdown](https://withlinger.com/docs/mcp.md)) · [Claude Code + `DESIGN.md` workflow](../../docs/claude-code-design-md-mcp.md)
 
-[Install Linger](https://withlinger.com/download) on an Apple Silicon Mac running macOS 14 or later, and open it once to initialize a library (7-day full trial starts without sign-in; optional email sign-in adds 23 extra days for 30 days total). The bundled `linger-service` starts locally over stdio.
+[Install Linger](https://withlinger.com/download) on an Apple Silicon Mac running macOS 14 or later, and open it once to initialize a library (7-day full trial starts without sign-in; optional email sign-in adds 23 extra days for 30 days total). The bundled `linger-service` starts locally over `stdio` with no open HTTP port, and works even with the Linger desktop window closed after initialization.
 
 ## Configure a client
 
-| Client | Read-only by default | Enable writes |
+| Client | Read-only by default (12 tools) | Enable writes (17 tools) |
 | --- | --- | --- |
 | Codex | [codex-config.toml](codex-config.toml) | [codex-config-write.toml](codex-config-write.toml) |
 | Claude Code | [claude-code-mcp.json](claude-code-mcp.json) | [claude-code-mcp-write.json](claude-code-mcp-write.json) |
@@ -32,11 +32,11 @@ Verify service launch and tool discovery without asking a model to access your l
 EOF_RPC
 ```
 
-Expect a server named `linger` and 10 tools, including `get_library_summary` and `list_boards`. `save_analysis` and the four other write tools should be absent. In your configured client, ask it to call only `get_library_summary` with `{}` and report the counts. This checks access to the initialized library without reading individual notes or previews.
+Expect a server named `linger` and **12 tools** (in Linger `0.9.5+`), including `get_library_summary`, `recall_inspirations`, `find_similar_inspirations`, `list_boards`, and `view_board_reference`. `save_analysis` and the four other write tools should be absent. In your configured client, ask it to call only `get_library_summary` with `{}` and report the counts. This checks access to the initialized library without reading individual notes or previews.
 
 ## Tool schemas and requests
 
-- [tools.json](tools.json) records the 15 tool definitions returned by Linger 0.8.1 with `--allow-write`. The 10 read-only definitions have `annotations.readOnlyHint: true`. Query your installed build's `tools/list` for its current schemas.
+- [tools.json](tools.json) records the **17 tool definitions** returned by **Linger 0.9.11** with `--allow-write`. The **12 read-only definitions** have `annotations.readOnlyHint: true`. Query your installed build's `tools/list` for its current schemas.
 - [read-reference.json](read-reference.json) holds three separate requests. Send them individually after initialization. Substitute an ID returned by `list_inspirations` before running either reference lookup. The query matches stored text.
 - [save-analysis.json](save-analysis.json) shows a synthetic direct write. Use the actual reference ID, the current expected revision (`0` when no analysis exists), and accurate producer attribution. Inspect the reference before writing its analysis.
 
