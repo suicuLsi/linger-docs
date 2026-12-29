@@ -36,7 +36,7 @@ Expect a server named `linger` and **12 tools** (in Linger `0.9.5+`), including 
 
 ## Tool schemas and requests
 
-- [tools.json](tools.json) records the **17 tool definitions** returned by **Linger 0.9.11** with `--allow-write`. The **12 read-only definitions** have `annotations.readOnlyHint: true`. Query your installed build's `tools/list` for its current schemas.
+- [tools.json](tools.json) records the **17 tool definitions** returned by **Linger 0.9.11** with `--allow-write` (the same 17 tool names ship in **Linger 0.9.12**, where `load_board` shares deterministic `compile_board_design_md` byte parity with desktop `DESIGN.md` export; see [24 blind `DESIGN.md` build tests](https://withlinger.com/resources/from-moodboard-to-design-md/)). The **12 read-only definitions** have `annotations.readOnlyHint: true`. Query your installed build's `tools/list` for its current schemas.
 - [read-reference.json](read-reference.json) holds three separate requests. Send them individually after initialization. Substitute an ID returned by `list_inspirations` before running either reference lookup. The query matches stored text.
 - [save-analysis.json](save-analysis.json) shows a synthetic direct write. Use the actual reference ID, the current expected revision (`0` when no analysis exists), and accurate producer attribution. Inspect the reference before writing its analysis.
 
